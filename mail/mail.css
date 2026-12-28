@@ -62,3 +62,7 @@ dialog div{background:#68121a;color:white;position:sticky;top:0;padding:5px 15px
 .tariff,.pack{background:#fffaf0;border:1px solid var(--line);color:var(--wine)}.tariff{display:grid;gap:5px;padding:11px 15px;margin:10px 0}.tariff span{display:flex;justify-content:space-between}.tariff b{font-variant-numeric:tabular-nums}
 #offers{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.pack{flex:1;padding:12px 10px;min-width:125px;font-size:14px;font-weight:bold}.pack:hover{background:var(--wine);color:white}
 #paymentStatus{overflow-wrap:anywhere;font-size:14px}#ticket{text-align:center;margin:14px auto}#paymentCode{display:block;max-width:100%;height:auto;margin:10px auto}#pairing{font:700 22px monospace;letter-spacing:.1em}
+
+.fine a,.document a{color:var(--wine);text-decoration:underline;text-underline-offset:3px}
+.document{display:block;max-width:780px;margin:0 auto;padding:50px 6% 90px}
+.document p{margin:15px 0}.document h2{font-size:32px}.document h1{font-size:60px}
