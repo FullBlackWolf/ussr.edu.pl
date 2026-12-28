@@ -2,7 +2,7 @@ const routes={"gallery":"/gallery/","about":"/about/","students":"/students/","f
 const $=s=>document.querySelector(s)
 const $$=s=>[...document.querySelectorAll(s)]
 const media={
-  "jubilee": "/assets/gallery/jubilee-terrace.webp",
+  "jubilee": "/assets/gallery/jubilee-people.webp",
   "80-23": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/668580/ss_b05b9a6d429ba8e4188a0c8b423636d78ec15075.1920x1080.jpg?t=1786632138",
   "80-17": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/668580/ss_e12d105eaaeb6943cd5715ced367f83c55923bdd.1920x1080.jpg?t=1786632138",
   "x2": "https://xboxwire.thesourcemediaassets.com/sites/2/2022/12/AtomicHeart_XboxWire_Location_Screenshot_02-5ba711978a09e22e57f7.jpg",
