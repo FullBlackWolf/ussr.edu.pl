@@ -31,16 +31,17 @@ input{padding:0 14px}
 .address input{border:0;flex:1;outline:none}
 .address span{color:var(--wine);padding:11px 14px;background:#f2e7d3;border-left:1px solid var(--line);font:600 18px Georgia,serif}
 small,.fine{display:block;margin-top:6px;font-size:12px;color:#776754}
-.fee,.primary,.tools,dialog div{display:flex;justify-content:space-between;align-items:center}
-.fee{border-top:1px solid var(--line);padding-top:16px;margin-top:22px;font-size:14px;gap:10px}
-.fee small{margin-top:1px}
-.fee strong{font:29px Georgia,serif;white-space:nowrap}
+.primary,.tools,dialog div{display:flex;justify-content:space-between;align-items:center}
+.allowance{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 9px;padding:11px 0;border-block:1px solid #cdb994;color:var(--wine);font:18px Georgia,serif}
+.allowance small{font:13px Arial,sans-serif;margin-top:4px}.number{font:600 42px/1 'Cormorant Garamond',Georgia,serif;white-space:nowrap}.number i{font:italic 16px Georgia,serif}
+.terms,.cost{font:13px/1.5 Arial,sans-serif;color:#6c5544}.cost{margin-top:7px}.cost summary{color:var(--wine);cursor:pointer;font-weight:600}.cost p{margin:8px 0}.cost a{text-decoration:underline}.notice{margin-block:14px}
+#qqSign:disabled{cursor:default;opacity:.8}#balanceAddress{overflow-wrap:anywhere}#balance b{display:inline-block;margin-top:7px;font-size:25px}
 .primary{background:var(--wine);color:#fff4d9;padding:15px 21px;width:100%;font-weight:600;margin-top:17px;box-shadow:inset 0 0 0 3px var(--wine),inset 0 0 0 4px #c39b5c;min-height:57px}
 .primary:hover{background:#a12430}.primary span{font:27px/1 Georgia}
 .secondary{margin:20px 0 0;color:var(--wine);text-decoration:underline}
 button:disabled{cursor:wait;opacity:.6}
 #status{color:var(--wine);font-size:14px;margin-top:14px}
-#challenge:not(:empty){margin-top:18px}#qr{display:block;margin:16px auto}
+#challenge:not(:empty){margin-top:18px}
 #ref{font:13px monospace}.fine{margin-top:16px}
 .gallery{display:grid;place-items:center;background:repeating-conic-gradient(from 0deg at 50% 40%,#ffded209 0deg 6deg,transparent 6deg 12deg),radial-gradient(ellipse at center,#b3322c,#7b111c 72%,#590615);position:relative;padding:50px 11%;border-left:4px double #d2af68}
 .gallery:before,.gallery:after{content:"";position:absolute;inset:16px;border:1px solid #ebcd875a;pointer-events:none}
@@ -55,5 +56,5 @@ dialog::backdrop{background:#230809dc}dialog img{display:block;width:100%}
 dialog div{background:#68121a;color:white;position:sticky;top:0;padding:5px 15px;font-size:14px}
 #close{font:29px Arial;padding:0 10px}body:has(dialog[open]){overflow:hidden}
 @media(max-width:850px){main{display:block}.gallery{padding:51px 12%;border:none}.form{max-width:560px}.desk{padding:37px 6%}.stationery{position:relative;top:auto}.brand{font-size:18px;grid-template-columns:45px auto;column-gap:7px}.brand span{font-size:11px}.back span{display:none}header{padding:13px 5%}.eyebrow{font-size:10px}.address span{font-size:16px;padding:13px 10px}p{font-size:15px}.back{font-size:13px}.tools{font-size:13px;gap:8px}}
-@media(max-width:360px){.brand{font-size:16px}.fee small{font-size:11px}.brand span{font-size:10px}.notice{font-size:12px}}
+@media(max-width:360px){.brand{font-size:16px}.brand span{font-size:10px}.notice{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -5,8 +5,8 @@
 <meta name="mode" content="preview">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Campus Mail · People’s Democratic University</title>
-<link rel="icon" href="../assets/seal.svg"><link rel="stylesheet" href="mail.css">
-<script defer src="letter.js"></script><script defer src="mail.js"></script></head>
+<link rel="icon" href="../assets/seal.svg"><link rel="stylesheet" href="mail.css?v=qq10">
+<script defer src="letter.js"></script><script defer src="device.js"></script><script defer src="mail.js?v=qq10"></script></head>
 <body>
 <header><a href="../" class="brand"><img src="../assets/seal.svg" alt="">People’s Democratic<span>University</span></a><a href="../" class="back">← <span>University </span>Home</a></header>
 <main>
@@ -14,8 +14,15 @@
 <div class="form">
 <div class="eyebrow">Office of Correspondence</div>
 <h1>Campus Mail</h1>
-<p>Choose an address in the floating city of Chelomey. All mail sent to <strong id="example">yourname@ussr.edu.pl</strong> will be forwarded to your existing inbox.</p>
-<div class="notice" id="notice"><b>Preview only</b> · Registration is coming soon. No payment, email or address creation. Your entries stay on this device.</div>
+<p>Choose an address in the floating city of Chelomey. Mail sent to <strong id="example">yourname@ussr.edu.pl</strong> goes to your existing inbox while you have forwarding credits.</p>
+<div class="allowance"><div><b>Free registration</b><small>10 forwards every month</small></div><div class="number">10 <i>/ mo</i></div></div>
+<p class="terms">Your free allowance resets on the first of each month at 00:00 Beijing time. Unused free credits expire. At zero, incoming mail is temporarily refused and may bounce.</p>
+<details class="cost"><summary>How forwarding costs are covered</summary>
+<p>Registration is free. The site owner covers your monthly allowance and charges no service fee or markup. We will only offer extra credits if 100% of your payment goes directly to Tencent Cloud for email delivery. Purchases are currently unavailable. Please do not send money to the site owner.</p>
+<a href="https://cloud.tencent.com/document/product/1288/47930" target="_blank" rel="noopener noreferrer">Tencent Cloud pricing ↗</a></details>
+<div class="notice" id="notice"><b>Preview only</b> · QQ sign-in and registration are not yet open. Try your letter below. Your entries stay on this device.</div>
+<button id="qqSign" type="button" class="primary" disabled>Continue with QQ <span>→</span></button>
+<section id="balance" hidden><h2>Your allowance</h2><strong id="balanceAddress"></strong><div class="allowance"><div>Monthly forwards left<br><b id="freeCount"></b></div><div>Extra credits<br><b id="extraCount"></b></div></div></section>
 <form id="details" autocomplete="off">
 <label for="alias">Your new address</label>
 <div class="address"><input id="alias" maxlength="32" placeholder="alexandra" required autocapitalize="none" spellcheck="false" aria-describedby="rule"><span>@ussr.edu.pl</span></div>
@@ -26,15 +33,13 @@
 <input id="nick" placeholder="Alexandra · 小雪 · Мира" dir="auto" maxlength="160" required>
 <small>Printed on your commemorative letter.</small>
 <div id="challenge"></div>
-<div class="fee"><div><b>One-time registration</b><small>Alipay · Helps discourage automated sign-ups.</small></div><strong>¥1.99</strong></div>
 <button id="submit" class="primary" disabled>Preview my letter <span>→</span></button>
 </form>
 <section id="next" hidden><h2 id="step"></h2><p id="help"></p>
-<form id="otp" hidden><label for="code">Email verification code</label><input id="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"><button class="primary">Verify &amp; create Alipay order</button></form>
-<img id="qr" hidden alt="Scan this order with Alipay" width="220" height="220">
+<form id="otp" hidden><label for="code">Email verification code</label><input id="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"><button class="primary">Verify &amp; register for free</button></form>
 <p id="ref"></p><button id="reset" hidden class="secondary">Edit details</button></section>
 <p id="status" role="status"></p>
-<p class="fine">Forwarding only. No separate inbox or sending access. Messages are subject to provider filters and delivery limits. This fictional fan project grants no academic status.</p>
+<p class="fine">One address per QQ account and browser. Forwarding only. No separate inbox or sending access. Messages are subject to provider filters and delivery limits. This fictional fan project grants no academic status.</p>
 </div></section>
 <section class="gallery" aria-label="Commemorative letter">
 <div class="stationery">

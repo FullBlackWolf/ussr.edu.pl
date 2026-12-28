@@ -35,7 +35,8 @@ $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
 $('#save').onclick=$('#saveBig').onclick=async()=>{
  await draw();const a=document.createElement('a');a.download='Chelomey-'+(issued?'letter':'preview')+'.png';a.href=canvas.toDataURL();a.click()
 }
-const labels={confirm:'Confirm forwarding',creating:'Preparing payment',code:'Check your inbox',pending:'Pay with Alipay',paid:'Payment verified',active:'Address activated',sent:'Welcome to Chelomey',review:'Processing delayed',expired:'Order closed'}
+const labels={confirm:'Checking your address',verified:'Opening your address',code:'Check your inbox',active:'Address activated',sent:'Welcome to Chelomey',review:'Please contact the mail desk',expired:'Application closed'}
+let nonce=''
 async function request(action,data={}){
  if(preview)throw Error('Registration is not open.')
  const res=await fetch('/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store',signal:AbortSignal.timeout(25000)})
@@ -47,36 +48,57 @@ function state(r){
  clearTimeout(polling)
  if(!r.state){if(!preview&&$('#details').hidden)location.reload();return}
  alias.value=r.alias;nick.value=r.nick;issued=['active','sent'].includes(r.state);stamp=r.date||''
- refresh();$('#details').hidden=true;$('#next').hidden=false
+ refresh();$('#details').hidden=true;$('#next').hidden=false;$('#qqSign').hidden=true
  $('#step').textContent=labels[r.state]
- $('#help').textContent=({confirm:'Open the Cloudflare confirmation email in your inbox and approve forwarding. We check automatically. No payment is due until verification succeeds.',creating:'We are preparing your personal Alipay QR code. Please wait.',code:'Enter the six digits sent to your forwarding inbox within ten minutes. Check the junk folder too.',
- pending:'Scan with Alipay to pay CNY 1.99 once for '+r.alias+'@ussr.edu.pl. Use this QR code only. We check your payment automatically. Do not pay twice.',
- paid:'Your registration is reserved. Please keep this order number. No further payment is needed.',
- active:'Your address is active. We are sending the letter to your new address.',
- sent:'Your letter was sent to '+r.alias+'@ussr.edu.pl for forwarding to your inbox. Check the junk folder if it does not arrive.',
- review:'Keep the order number below and contact our mail desk. Do not pay again. '+(r.support||''),
- expired:'This session has ended. If you paid, keep the order number and contact '+(r.support||'the mail desk')+' before starting again.'})[r.state]
+ $('#help').textContent=({confirm:'We are checking availability. Please wait.',verified:'Your inbox is verified. Your free address will be ready shortly.',code:'Enter the six digits sent to your forwarding inbox within ten minutes. Check the junk folder too.',
+ active:'Your address is active. Your commemorative letter is on its way.',
+ sent:'Your letter was sent to '+r.alias+'@ussr.edu.pl for forwarding to your inbox.',
+ review:'Please include your reference when you contact '+(r.support||'the mail desk')+'.',
+ expired:'Your code expired or the address was unavailable. You can edit your details and try again.'})[r.state]
  $('#otp').hidden=r.state!=='code';$('#reset').hidden=!['code','expired'].includes(r.state)
- $('#qr').hidden=!r.qr;if(r.qr)$('#qr').src=r.qr
- $('#ref').textContent=r.ref?'Order '+r.ref:''
- if(['confirm','creating','pending','paid','active'].includes(r.state))polling=setTimeout(check,6000)
+ $('#ref').textContent=r.ref?'Reference '+r.ref:''
+ if(['confirm','verified','active'].includes(r.state))polling=setTimeout(check,4000)
+ if(r.state==='sent'&&nonce)account().catch(()=>statusText('Sign in again to check your allowance.'))
+}
+async function account(){
+ const r=await request('account')
+ if(!r.alias)return false
+ $('#balance').hidden=false
+ $('#balanceAddress').textContent=r.alias+'@ussr.edu.pl'
+ $('#freeCount').textContent=r.free+' / 10'
+ $('#extraCount').textContent=r.paid
+ $('#details').hidden=true
+ return true
 }
 async function check(){
  try{const r=await request('status');statusText('');state(r)}
- catch{statusText('Reconnecting. Please keep this page open and do not pay again.');polling=setTimeout(check,20000)}
+ catch{statusText('Reconnecting. Please keep this page open.');polling=setTimeout(check,20000)}
 }
 $('#reset').onclick=async()=>{
  try{await request('reset');location.reload()}catch(e){statusText(message(e.message))}
+}
+$('#qqSign').onclick=async()=>{
+ if(preview)return
+ $('#qqSign').disabled=true
+ try{
+  const {url}=await request('qq/begin')
+  const target=new URL(url)
+  if(target.origin!=='https://graph.qq.com'||target.pathname!=='/oauth2.0/authorize')throw Error('Unexpected sign-in address.')
+  location.assign(target.href)
+ }catch(e){statusText(message(e.message));$('#qqSign').disabled=false}
 }
 $('#details').onsubmit=async e=>{
  e.preventDefault();const error=valid()
  if(error){statusText(error);return}
  statusText('')
- if(preview){await expand();statusText('This sample is yours to keep. No payment was taken and no address was created.');return}
- if(!challenge){statusText('Complete the verification first.');return}
+ if(preview){await expand();statusText('Your sample stays on this device. No address was created.');return}
+ if(!nonce||!challenge){statusText('Complete QQ sign-in and verification first.');return}
  $('#submit').disabled=true
- try{state(await request('start',{alias:aliasValue(),nick:nameValue(),inbox:inbox.value.trim(),challenge}))}
- catch(err){statusText(message(err.message));challenge='';turnstile.reset(widget)}
+ try{
+  let proof
+  try{proof=await campusProof(nonce)}catch{throw Error('Allow site storage in this browser to complete the device check.')}
+  state(await request('start',{alias:aliasValue(),nick:nameValue(),inbox:inbox.value.trim(),challenge,...proof}))
+ }catch(err){statusText(message(err.message));challenge='';turnstile.reset(widget)}
  finally{$('#submit').disabled=false}
 }
 $('#otp').onsubmit=async e=>{
@@ -88,21 +110,27 @@ $('#otp').onsubmit=async e=>{
 async function init(){
  await draw()
  if(preview){$('#submit').disabled=false;return}
- $('#optional').textContent='Required';inbox.required=true
+ $('#details').hidden=true;$('#optional').textContent='Required';inbox.required=true
  $('#submit').textContent='Send verification code →'
- $('#notice').textContent='Verify your inbox before paying. One confirmed payment opens one forwarding address. No recurring fee.'
  try{
- const cfg=await request('config')
- $('#notice').textContent+=' We use your details for verification, forwarding and delivery through '+cfg.provider+' and Resend. For help or removal, contact '+cfg.support+'.'
- const r=await request('status')
- if(r.state){state(r);return}
- const s=document.createElement('script')
- s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
- s.onload=()=>turnstile.ready(()=>{widget=turnstile.render('#challenge',{sitekey:cfg.sitekey,action:'pdu_mail',size:'flexible',callback:t=>{challenge=t},'expired-callback':()=>{challenge=''}});$('#submit').disabled=false})
- s.onerror=()=>statusText('Verification is unavailable. Registration is paused.')
- document.head.append(s)
- }catch{statusText('Registration is temporarily unavailable. No payment has been taken on this page.')}
+  const cfg=await request('config')
+  nonce=cfg.nonce
+  $('#notice').textContent='One address per QQ account and browser. To prevent duplicate registrations, we use a secure cookie and a local browser key. Mail is forwarded through Tencent Cloud. For help, contact '+cfg.support+'.'
+  const r=await request('status')
+  if(r.state&&!(r.state==='sent'&&!nonce)){state(r);return}
+  if(!nonce){
+   $('#qqSign').disabled=false
+   if(location.search.includes('qq=failed'))statusText('QQ sign-in was cancelled or expired. Please try again.')
+   return
+  }
+  $('#qqSign').hidden=true
+  if(await account())return
+  $('#details').hidden=false
+  const s=document.createElement('script')
+  s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+  s.onload=()=>turnstile.ready(()=>{widget=turnstile.render('#challenge',{sitekey:cfg.sitekey,action:'pdu_mail',size:'flexible',callback:t=>{challenge=t},'expired-callback':()=>{challenge=''}});$('#submit').disabled=false})
+  s.onerror=()=>statusText('Verification is unavailable. Registration is paused.')
+  document.head.append(s)
+ }catch{statusText('Registration is temporarily unavailable. Please try again later.')}
 }
 init().catch(()=>statusText('Please reload to load the letter fonts.'))
-
-
