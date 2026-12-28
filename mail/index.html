@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="mode" content="preview">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Campus Mail · People’s Democratic University</title>
+<link rel="icon" href="../assets/seal.svg"><link rel="stylesheet" href="mail.css">
+<script defer src="letter.js"></script><script defer src="mail.js"></script></head>
+<body>
+<header><a href="../" class="brand"><img src="../assets/seal.svg" alt="">People’s Democratic<span>University</span></a><a href="../" class="back">← <span>University </span>Home</a></header>
+<main>
+<section class="desk">
+<div class="form">
+<div class="eyebrow">Office of Correspondence</div>
+<h1>Campus Mail</h1>
+<p>Choose an address in the floating city of Chelomey. All mail sent to <strong id="example">yourname@ussr.edu.pl</strong> will be forwarded to your existing inbox.</p>
+<div class="notice" id="notice"><b>Preview only</b> · Registration is coming soon. No payment, email or address creation. Your entries stay on this device.</div>
+<form id="details" autocomplete="off">
+<label for="alias">Your new address</label>
+<div class="address"><input id="alias" maxlength="32" placeholder="alexandra" required autocapitalize="none" spellcheck="false" aria-describedby="rule"><span>@ussr.edu.pl</span></div>
+<small id="rule">3–32 letters (a–z), numbers, dots, hyphens or underscores.</small>
+<label for="inbox">Forward to <span id="optional">Optional in preview</span></label>
+<input type="email" id="inbox" placeholder="you@example.com" maxlength="254" spellcheck="false" autocapitalize="none">
+<label for="nick">Nickname <span>Any language</span></label>
+<input id="nick" placeholder="Alexandra · 小雪 · Мира" dir="auto" maxlength="160" required>
+<small>Printed on your commemorative letter.</small>
+<div id="challenge"></div>
+<div class="fee"><div><b>One-time registration</b><small>Alipay · Helps discourage automated sign-ups.</small></div><strong>¥1.99</strong></div>
+<button id="submit" class="primary" disabled>Preview my letter <span>→</span></button>
+</form>
+<section id="next" hidden><h2 id="step"></h2><p id="help"></p>
+<form id="otp" hidden><label for="code">Email verification code</label><input id="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"><button class="primary">Verify &amp; create Alipay order</button></form>
+<img id="qr" hidden alt="Scan this order with Alipay" width="220" height="220">
+<p id="ref"></p><button id="reset" hidden class="secondary">Edit details</button></section>
+<p id="status" role="status"></p>
+<p class="fine">Forwarding only. No separate inbox or sending access. Messages are subject to provider filters and delivery limits. This fictional fan project grants no academic status.</p>
+</div></section>
+<section class="gallery" aria-label="Commemorative letter">
+<div class="stationery">
+<button id="zoom" aria-label="Enlarge letter"><canvas width="900" height="1230" aria-label="Illustrated Campus Mail Society admission letter"></canvas></button>
+<div class="tools"><button id="enlarge">View letter</button><button id="save">Download PNG ↓</button></div>
+</div>
+</section>
+</main>
+<dialog><div><button id="close" aria-label="Close letter">×</button><button id="saveBig">Download PNG ↓</button></div><img id="big" alt="Personalized commemorative letter"></dialog>
+</body></html>
