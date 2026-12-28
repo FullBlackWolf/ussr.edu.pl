@@ -150,7 +150,7 @@ if($('#lookup')){
  const input=$('#lookup'),matches=$('#matches'),results=$('#results')
  input.value=new URLSearchParams(location.search).get('q')||''
  matches.textContent='Loading the university directory…'
- fetch('/directory.json?v=chelomey17').then(r=>r.json()).then(index=>{
+ fetch('/directory.json?v=chelomey20').then(r=>r.json()).then(index=>{
  function search(){
  const q=input.value.trim(),key=words(q)
  const score=p=>{const title=normalize(p.title),text=normalize(p.words+' '+p.tag)

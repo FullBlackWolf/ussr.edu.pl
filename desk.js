@@ -44,7 +44,7 @@ const save=message=>{
 }
 function entry(a){
  const body=a.category==='Meal'?'<ul>'+a.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>':''
- return '<div class="booking"><small class="meta">'+esc(a.category)+' · '+esc(stamp(a))+'</small><h3><a href="'+(/^\/[a-z0-9/-]+(?:#studio)?$/.test(a.url)?a.url:'/campus/')+'">'+esc(a.title)+'</a></h3><p>'+esc(a.room)+'</p>'+body+'<a class="mapTrip" href="/map/?event='+encodeURIComponent(a.id)+'">Plan commute ↗</a><button class="minor" data-remove="'+esc(a.id)+'">'+(a.category==='Class'?'Drop class':a.category==='Meal'?'Cancel order':'Leave activity')+'</button></div>'
+ return '<div class="booking"><small class="meta">'+esc(a.category)+' · '+esc(stamp(a))+'</small><h3><a href="'+(/^\/[a-z0-9/-]+(?:#studio)?$/.test(a.url)?a.url:'/campus/')+'">'+esc(a.title)+'</a></h3><p>'+esc(a.room)+'</p>'+body+'<a class="mapTrip" href="/map/?event='+encodeURIComponent(a.id)+'">Plan commute ↗</a><button class="minor" data-remove="'+esc(a.id)+'">'+(a.category==='Class'?'Drop class':a.category==='Meal'?'Cancel order':a.commons?'Cancel reservation':'Leave activity')+'</button></div>'
 }
 function blocked(b){return 'Time conflict with '+b.title+' · '+stamp(b)+'. Choose another time or remove the existing booking in My week.'}
 function list(){
@@ -64,7 +64,7 @@ const slots=[480,510,720,750,780,810,1020,1050,1080,1110,1140,1170]
 function basket(){
  $('.deskJump').textContent=menu?'My tray ('+state.tray.reduce((s,x)=>s+x.qty,0)+') ↓':'My bookings ↓'
  if(!menu){
- const picked=sorted().filter(a=>$('#chooseType')&&(data[0].category==='Class'?a.category==='Class':!['Class','Meal'].includes(a.category)))
+ const picked=sorted().filter(a=>$('#chooseType')&&(data[0].category==='Class'?a.category==='Class':!['Class','Meal','Commons'].includes(a.category)))
  $('#basket').innerHTML=(picked.map(entry).join('')||'<p>Choose a session to begin.</p>')+'<a class="more" href="/campus/">View my week →</a>'
  return
  }
@@ -75,7 +75,8 @@ function basket(){
 function paint(){
  if(!daily){list();basket();return}
  const n=state.plan.filter(a=>a.category==='Class').length,k=state.plan.filter(a=>a.category==='Meal').length
- $('#overview').innerHTML='<div class="counts">'+[[n,'Classes','enrol'],[state.plan.length-n-k,'Activities','community'],[k,'Orders','canteen']].map(([v,t,url])=>'<a href="/'+url+'/"><strong>'+v+'</strong>'+t+' ↗</a>').join('')+'</div><button class="minor" id="print">Print timetable</button>'
+ const cc=state.plan.filter(a=>a.commons).length
+ $('#overview').innerHTML='<div class="counts">'+[[n,'Classes','enrol'],[state.plan.length-n-k-cc,'Activities','community'],[k,'Orders','canteen'],[cc,'Commons','commons']].map(([v,t,url])=>'<a href="/'+url+'/"><strong>'+v+'</strong>'+t+' ↗</a>').join('')+'</div><button class="minor" id="print">Print timetable</button>'
  $('#week').innerHTML=days.map((d,i)=>'<section class="weekday"><h2>'+d+'</h2><div>'+(sorted().filter(a=>a.day===i).map(entry).join('')||'<p>Free day</p>')+'</div></section>').join('')
 }
 desk.addEventListener('click',e=>{
