@@ -1,7 +1,8 @@
-const routes={"about":"/about/","students":"/students/","faculty":"/faculty/","alumni":"/alumni/","visit":"/life/tour/","calendar":"/events/","credits":"/credits/","monuments":"/research/monuments/","life":"/life/","news":"/news/","academics":"/academics/","research":"/research/","events":"/events/","search":"/search/","design":"/schools/design/","robotics":"/schools/robotics/","ecology":"/schools/ecology/","art":"/schools/art/","energy":"/schools/energy/","space":"/schools/space/","computing":"/schools/computing/","food":"/schools/food/","marine":"/schools/marine/","health":"/schools/health/","society":"/schools/society/","education":"/schools/education/","transport":"/schools/transport/","materials":"/schools/materials/","walk":"/events/walk/","workshop":"/events/workshop/","talk":"/events/talk/","express":"/events/express/","press":"/events/press/","midnight":"/events/midnight/","orchard":"/events/orchard/","hands":"/events/hands/","orbit":"/events/orbit/","cloud-day":"/news/cloud-day/","wing":"/news/wing/","eras":"/news/eras/","tower":"/news/tower/","street":"/news/street/","water":"/news/water/","valley":"/news/valley/","sea":"/news/sea/","pool":"/news/pool/"}
+const routes={"gallery":"/gallery/","about":"/about/","students":"/students/","faculty":"/faculty/","alumni":"/alumni/","visit":"/life/tour/","calendar":"/events/","credits":"/credits/","monuments":"/research/monuments/","life":"/life/","news":"/news/","academics":"/academics/","research":"/research/","events":"/events/","search":"/search/","design":"/schools/design/","robotics":"/schools/robotics/","ecology":"/schools/ecology/","art":"/schools/art/","energy":"/schools/energy/","space":"/schools/space/","computing":"/schools/computing/","food":"/schools/food/","marine":"/schools/marine/","health":"/schools/health/","society":"/schools/society/","education":"/schools/education/","transport":"/schools/transport/","materials":"/schools/materials/","walk":"/events/walk/","workshop":"/events/workshop/","talk":"/events/talk/","express":"/events/express/","press":"/events/press/","midnight":"/events/midnight/","orchard":"/events/orchard/","hands":"/events/hands/","orbit":"/events/orbit/","cloud-day":"/news/cloud-day/","wing":"/news/wing/","eras":"/news/eras/","tower":"/news/tower/","street":"/news/street/","water":"/news/water/","valley":"/news/valley/","sea":"/news/sea/","pool":"/news/pool/"}
 const $=s=>document.querySelector(s)
 const $$=s=>[...document.querySelectorAll(s)]
 const media={
+  "jubilee": "/assets/gallery/jubilee.webp",
   "80-23": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/668580/ss_b05b9a6d429ba8e4188a0c8b423636d78ec15075.1920x1080.jpg?t=1786632138",
   "80-17": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/668580/ss_e12d105eaaeb6943cd5715ced367f83c55923bdd.1920x1080.jpg?t=1786632138",
   "x2": "https://xboxwire.thesourcemediaassets.com/sites/2/2022/12/AtomicHeart_XboxWire_Location_Screenshot_02-5ba711978a09e22e57f7.jpg",
@@ -13,7 +14,8 @@ const media={
 }
 const arrow='<svg aria-hidden="true"><use href="#arrow"/></svg>'
 const slides=[
- ['80-23','Campus Life','The City of Tomorrow','Explore the Campus','visit'],
+ ['jubilee','People’s Democracy · Five Centuries','恭贺人民民主主义实现五百年不动摇','Art Exhibition','gallery'],
+ ['80-23','Campus Life','The City of Tomorrow','Explore the Campus','visit','A festive canal in Chelomey with balloons, flying transport and a monumental statue'],
  ['x2','Architecture','A Campus in the Clouds','Discover the Tower','tower','The university tower and rooftop gardens above the clouds'],
  ['21-0','Engineering','Beyond the Shore','Explore the Pavilions','water','Curved walkways and red balloons above the water']
 ]
@@ -22,6 +24,9 @@ let current=0
 function show(i){
  current=(i+slides.length)%slides.length
  const [,tag,title,link,key]=slides[current]
+ $('.hero').classList.toggle('jubilee',current===0)
+ $('h1').lang=current===0?'zh-CN':'en'
+ $('.slides figure:nth-child(2) img').classList.add('canal')
  $$('.slides figure').forEach((el,n)=>{el.classList.toggle('active',n===current);el.setAttribute('aria-hidden',n!==current)})
  $('#category').textContent=tag
  $('h1').textContent=title
@@ -30,11 +35,23 @@ function show(i){
  $('#count').textContent='0'+(current+1)
  $('.progress i').style.width=100*(current+1)/slides.length+'%'
 }
-$$('.controls button').forEach((b,i)=>b.onclick=()=>show(current+(i?1:-1)))
-$('.hero').onkeydown=e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)}
+const hold=$('#holdSlides'),stage=$('.hero')
+let play=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer
+function spin(on){
+ play=on;clearInterval(timer)
+ hold.setAttribute('aria-label',on?'Pause slideshow':'Play slideshow')
+ hold.textContent=on?'Ⅱ':'▶'
+ $('.heroText').setAttribute('aria-live',on?'off':'polite')
+ if(on)timer=setInterval(()=>{if(!document.hidden&&!stage.matches(':hover')&&!stage.contains(document.activeElement))show(current+1)},12000)
+}
+hold.onclick=()=>{spin(!play);if(play)hold.blur()}
+spin(play)
+function step(dir){spin(false);show(current+dir)}
+$$('.controls button:not(#holdSlides)').forEach((b,i)=>b.onclick=()=>step(i?1:-1))
+$('.hero').onkeydown=e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
 let touch
 $('.hero').ontouchstart=e=>touch=e.touches[0]
-$('.hero').ontouchend=e=>{if(!touch)return;const a=e.changedTouches[0],dx=touch.clientX-a.clientX;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(touch.clientY-a.clientY)*1.6)show(current+Math.sign(dx));touch=null}
+$('.hero').ontouchend=e=>{if(!touch)return;const a=e.changedTouches[0],dx=touch.clientX-a.clientX;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(touch.clientY-a.clientY)*1.6)step(Math.sign(dx));touch=null}
 
 
 }
