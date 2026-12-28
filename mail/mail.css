@@ -58,3 +58,7 @@ dialog div{background:#68121a;color:white;position:sticky;top:0;padding:5px 15px
 @media(max-width:850px){main{display:block}.gallery{padding:51px 12%;border:none}.form{max-width:560px}.desk{padding:37px 6%}.stationery{position:relative;top:auto}.brand{font-size:18px;grid-template-columns:45px auto;column-gap:7px}.brand span{font-size:11px}.back span{display:none}header{padding:13px 5%}.eyebrow{font-size:10px}.address span{font-size:16px;padding:13px 10px}p{font-size:15px}.back{font-size:13px}.tools{font-size:13px;gap:8px}}
 @media(max-width:360px){.brand{font-size:16px}.brand span{font-size:10px}.notice{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.tariff,.pack{background:#fffaf0;border:1px solid var(--line);color:var(--wine)}.tariff{display:grid;gap:5px;padding:11px 15px;margin:10px 0}.tariff span{display:flex;justify-content:space-between}.tariff b{font-variant-numeric:tabular-nums}
+#offers{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.pack{flex:1;padding:12px 10px;min-width:125px;font-size:14px;font-weight:bold}.pack:hover{background:var(--wine);color:white}
+#paymentStatus{overflow-wrap:anywhere;font-size:14px}#ticket{text-align:center;margin:14px auto}#paymentCode{display:block;max-width:100%;height:auto;margin:10px auto}#pairing{font:700 22px monospace;letter-spacing:.1em}

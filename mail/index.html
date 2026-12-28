@@ -5,8 +5,8 @@
 <meta name="mode" content="preview">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Campus Mail · People’s Democratic University</title>
-<link rel="icon" href="../assets/seal.svg"><link rel="stylesheet" href="mail.css?v=qq10">
-<script defer src="letter.js"></script><script defer src="device.js"></script><script defer src="mail.js?v=qq10"></script></head>
+<link rel="icon" href="../assets/seal.svg"><link rel="stylesheet" href="mail.css?v=credits2">
+<script defer src="letter.js"></script><script defer src="device.js"></script><script defer src="mail.js?v=credits2"></script></head>
 <body>
 <header><a href="../" class="brand"><img src="../assets/seal.svg" alt="">People’s Democratic<span>University</span></a><a href="../" class="back">← <span>University </span>Home</a></header>
 <main>
@@ -18,11 +18,17 @@
 <div class="allowance"><div><b>Free registration</b><small>10 forwards every month</small></div><div class="number">10 <i>/ mo</i></div></div>
 <p class="terms">Your free allowance resets on the first of each month at 00:00 Beijing time. Unused free credits expire. At zero, incoming mail is temporarily refused and may bounce.</p>
 <details class="cost"><summary>How forwarding costs are covered</summary>
-<p>Registration is free. The site owner covers your monthly allowance and charges no service fee or markup. We will only offer extra credits if 100% of your payment goes directly to Tencent Cloud for email delivery. Purchases are currently unavailable. Please do not send money to the site owner.</p>
-<a href="https://cloud.tencent.com/document/product/1288/47930" target="_blank" rel="noopener noreferrer">Tencent Cloud pricing ↗</a></details>
-<div class="notice" id="notice"><b>Preview only</b> · QQ sign-in and registration are not yet open. Try your letter below. Your entries stay on this device.</div>
+<p>Registration is free. The site owner covers your monthly allowance and charges no service fee or markup. Optional top-ups are collected through the site operator’s Alipay merchant account. The operator allocates 100% of each payment to Tencent Cloud email costs. Tencent Cloud bills the operator separately for actual usage.</p>
+<div class="tariff"><span>100 forwards <b>¥0.19</b></span><span>500 forwards <b>¥0.95</b></span><span>1,000 forwards <b>¥1.90</b></span></div><p>Free credits are used first. Purchased credits carry over. Each forward counts when Tencent Cloud accepts it for delivery. Hourly limits apply.</p>
+<a href="https://cloud.tencent.com/document/product/1288/47930"  target="_blank" rel="noopener noreferrer">Tencent Cloud pricing ↗</a></details>
+<div class="notice" id="notice"><b>Preview only</b> · QQ sign-in, registration and purchases are not yet open. Try your letter below. Your entries stay on this device.</div>
 <button id="qqSign" type="button" class="primary" disabled>Continue with QQ <span>→</span></button>
 <section id="balance" hidden><h2>Your allowance</h2><strong id="balanceAddress"></strong><div class="allowance"><div>Monthly forwards left<br><b id="freeCount"></b></div><div>Extra credits<br><b id="extraCount"></b></div></div></section>
+<section id="purchase" hidden><h2>Extra forwards</h2>
+<p class="terms">One-time Alipay payment to the site operator. All proceeds are reserved for Tencent Cloud email costs. No markup or service fee. Your paid credits carry over.</p>
+<div id="offers"></div><p id="paymentStatus" aria-live="polite"></p>
+<div id="ticket" hidden><img id="paymentCode" width="230" height="230" alt="Scan this checkout code in Alipay"><p>Pairing code <strong id="pairing"></strong></p><a id="openAlipay" class="secondary" target="_blank" rel="noopener noreferrer">Open checkout in Alipay</a></div>
+</section>
 <form id="details" autocomplete="off">
 <label for="alias">Your new address</label>
 <div class="address"><input id="alias" maxlength="32" placeholder="alexandra" required autocapitalize="none" spellcheck="false" aria-describedby="rule"><span>@ussr.edu.pl</span></div>

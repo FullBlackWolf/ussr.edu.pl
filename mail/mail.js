@@ -60,6 +60,37 @@ function state(r){
  if(['confirm','verified','active'].includes(r.state))polling=setTimeout(check,4000)
  if(r.state==='sent'&&nonce)account().catch(()=>statusText('Sign in again to check your allowance.'))
 }
+let paymentPoll
+function showCredits(data){
+ clearTimeout(paymentPoll)
+ const panel=$('#purchase'),offers=$('#offers'),order=data.order
+ panel.hidden=!data.offers?.length
+ if(panel.hidden)return
+ const pending=order&&!['closed','credited'].includes(order.state)
+ $('#ticket').hidden=order?.state!=='scan'
+ offers.replaceChildren()
+ const hint=$('#paymentStatus')
+ hint.textContent=order?({scan:'Scan with Alipay. Enter the pairing code below and confirm the address before paying.',pending:'Waiting for Alipay. If you already paid, do not pay again.',verified:'Payment verified. Applying credits…',credited:'Your last purchase was added to your balance.',closed:'This checkout has expired.',review:'This payment needs review. Please contact the mail desk without paying again.'})[order.state]:''
+ if(order)hint.textContent+=' '+order.units+' forwards · ¥'+order.amount+' · '+order.ref
+ if(!pending)for(const pack of data.offers){
+  const buy=document.createElement('button')
+  buy.type='button';buy.className='pack'
+  buy.textContent=pack.units+' forwards · ¥'+pack.amount
+  buy.onclick=async()=>{
+   for(const b of offers.children)b.disabled=true
+   try{showCredits(await request('topup',{units:pack.units}))}
+   catch(e){hint.textContent=message(e.message);for(const b of offers.children)b.disabled=false}
+  }
+  offers.append(buy)
+ }
+ if(order?.state==='scan'){
+  $('#pairing').textContent=order.pin
+  $('#paymentCode').src=order.qr
+  $('#openAlipay').href=order.url
+ }
+ if(pending&&order.state!=='review')paymentPoll=setTimeout(()=>account().catch(()=>statusText('Sign in with QQ again to check your balance. Do not pay twice.')),6000)
+}
+
 async function account(){
  const r=await request('account')
  if(!r.alias)return false
@@ -67,6 +98,7 @@ async function account(){
  $('#balanceAddress').textContent=r.alias+'@ussr.edu.pl'
  $('#freeCount').textContent=r.free+' / 10'
  $('#extraCount').textContent=r.paid
+ showCredits(r)
  $('#details').hidden=true
  return true
 }
