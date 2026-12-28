@@ -57,16 +57,58 @@ document.addEventListener('error',e=>{
 for(const img of $$('img'))if(img.complete&&!img.naturalWidth)img.dispatchEvent(new Event('error'))
 const m=$('#model')
 if(m){
- const input=$('#slider')
+ const input=$('#slider'),target=Number($('.trial').dataset.target),verdict=$('#verdict')
+ const fine=document.createElement('input')
+ fine.type='number'
+ fine.id='setting'
+ fine.min=input.min
+ fine.max=input.max
+ fine.step='1'
+ fine.required=true
+ fine.setAttribute('aria-label','Exact setting for '+$('.instrument label').firstChild.textContent)
+ $('.instrument b').replaceWith(fine)
+ $('.instrument label').htmlFor='setting'
+ input.setAttribute('aria-label',fine.getAttribute('aria-label').replace('Exact setting for ',''))
  function model(){
   const x=Number(input.value),y=formulas[m.dataset.id](x)
   $('output').textContent=Number(y.toFixed(2)).toLocaleString('en-US')
   $('meter').value=y
-  $('.instrument b').textContent=x
+  fine.value=x
+  verdict.textContent=''
  }
  input.oninput=model
- $('#reset').onclick=()=>{input.value=input.defaultValue;model()}
+ fine.oninput=()=>{
+  verdict.textContent=''
+  if(fine.value&&fine.validity.valid){input.value=fine.value;model()}
+ }
+ $('#check').onclick=()=>{
+  if(!fine.validity.valid){
+   verdict.textContent='Enter a whole number from '+fine.min+' to '+fine.max+'.'
+   fine.focus()
+   return
+  }
+  const now=Number(input.value)
+  verdict.textContent=now===target?'Correct. '+$('output').textContent+' '+$('.dial span').textContent+' at this setting.':now<target?'Try a higher setting.':'Try a lower setting.'
+ }
+ $('#reset').onclick=()=>{input.value=input.defaultValue;$('.trial details').open=false;model()}
  model()
+}
+const stations=$$('[data-station]')
+if(stations.length){
+ const panels=$$('.platform')
+ function showStop(i){
+  stations.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')})
+  panels.forEach((el,j)=>el.hidden=i!==j)
+ }
+ const selectHash=()=>showStop(Math.max(0,stations.findIndex(a=>a.hash===location.hash)))
+ stations.forEach((a,i)=>a.onclick=e=>{
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  showStop(i)
+  history.replaceState(null,'',a.hash)
+ })
+ selectHash()
+ window.addEventListener('hashchange',selectHash)
 }
 const normalize=s=>s.toLowerCase().replace(/[’'.,:–—-]/g,' ').trim()
 const words=s=>normalize(s).split(/\s+/).filter(Boolean)
@@ -91,7 +133,7 @@ if($('#lookup')){
  const input=$('#lookup'),matches=$('#matches'),results=$('#results')
  input.value=new URLSearchParams(location.search).get('q')||''
  matches.textContent='Loading the university directory…'
- fetch('/directory.json?v=academy8').then(r=>r.json()).then(index=>{
+ fetch('/directory.json?v=studio12').then(r=>r.json()).then(index=>{
  function search(){
  const q=input.value.trim(),key=words(q)
  const score=p=>{const title=normalize(p.title),text=normalize(p.words+' '+p.tag)
@@ -103,7 +145,7 @@ if($('#lookup')){
  }
  return sum+(p.tag==='Laboratory'||p.tag==='History seminar'||p.tag==='Major'?2:0)
  }
- const list=q?index.map(p=>[p,score(p)]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]).map(a=>a[0]):index.filter(p=>['/academics/','/labs/','/tomorrow/','/life/','/events/','/mail/'].includes(p.url))
+ const list=q?index.map(p=>[p,score(p)]).filter(a=>a[1]).sort((a,b)=>b[1]-a[1]).map(a=>a[0]):index.filter(p=>['/academics/','/academics/studios/','/research/routes/','/labs/','/tomorrow/','/life/','/events/','/mail/'].includes(p.url))
  results.replaceChildren()
  matches.textContent=q?(list.length?list.length+' result'+(list.length===1?'':'s'):'No matches. Try “steam”, “cloud” or “rail”.'):'Popular destinations'
  for(const p of list){
