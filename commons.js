@@ -149,7 +149,7 @@ app.onsubmit=e=>{
  if(f.id==='idea'){
  const title=form.get('ideaName').trim(),text=form.get('benefit').trim()
  if(!title||!text)return report('Add the proposal and its purpose.')
- c.ideas.push({id:serial(),title,text,room:$('venue').selectedOptions[0].textContent})
+ c.ideas.push({id:serial(),title,text,room:['House of Free Labour','City Hall','University Gallery','House of Books'][index('venue')]})
  save('Added to your meeting notebook.')
  }
 }

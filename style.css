@@ -493,6 +493,18 @@ body:has(#viewer[open]){overflow:hidden}
  .jubilee .heroText:before{font-size:clamp(42px,12vw,62px)}
 }
 
+.esperantoGreeting,.jubilee .heroText:before{display:none}
+.jubilee .heroText h1{font:normal 3.8vw/1.04 var(--serif);width:9.6em;max-width:9.6em;letter-spacing:-.04em;color:#fff2ce;margin:.9vw 0;text-wrap:wrap}
+.jubilee .esperantoGreeting{display:block;font:italic 1.95vw/1.22 var(--serif);color:#ffe2a6;max-width:19em;margin:0 0 2vw}
+.jubilee:before{background:linear-gradient(0deg,#26060685,transparent 45%),linear-gradient(90deg,#50030995,#65030a64 35%,transparent 53%)}
+@media(max-width:760px){
+ .hero.jubilee:before{background:linear-gradient(0deg,#42040b 0%,#6d0712 26%,#700b10cf 49%,transparent 70%)}
+ .jubilee .heroText h1{font-size:clamp(25px,7.4vw,42px);margin:8px 0 9px;line-height:1.02}
+ .jubilee .esperantoGreeting{font-size:clamp(15px,4.2vw,22px);margin-bottom:14px;max-width:18em}
+ .jubilee .slides img{height:66%}
+}
+
+
 .deskNav{grid-template-columns:repeat(5,1fr)}@media(max-width:760px){.deskNav{grid-template-columns:repeat(2,1fr)}.deskNav a:last-child{grid-column:1/-1}}.booking .mapTrip{display:inline-block;margin:8px 16px 8px 0;color:var(--wine);font-size:15px;text-decoration:underline}.deskNav{grid-template-columns:repeat(6,minmax(0,1fr))}.quick{flex-wrap:wrap}.counts{grid-template-columns:repeat(4,minmax(0,1fr))}
 .commonsHead{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:3.6vw 0}
 .commonsHead img{aspect-ratio:2.2;height:auto;object-fit:cover}
@@ -551,3 +563,36 @@ body:has(#viewer[open]){overflow:hidden}
 .serviceRow :is(.commonBtn,.commonsJump){vertical-align:middle}
 .provision{padding-bottom:60px}
 }
+.switchLanguage{color:#ffdfa0;font:bold 13px/1.3 Arial,sans-serif;background:none;border:1px solid #f4d59c99;padding:6px 10px;cursor:pointer;border-radius:2px;white-space:nowrap}
+.switchLanguage:hover,.switchLanguage:focus-visible{background:#ffdfa0;color:#75151a}
+html[lang=eo] body{overflow-wrap:anywhere}
+html[lang=eo] .utility{gap:1.35vw}
+html[lang=eo] .mast nav{gap:1.7vw}
+html[lang=eo] .more{letter-spacing:.045em}
+html[lang=eo] .quick{column-gap:12px}
+html[lang=eo] .quick a{padding-left:1%}
+html[lang=eo] .hero:not(.jubilee) h1{font-size:clamp(40px,4.7vw,92px)}
+html[lang=eo] .hero .actions>a{white-space:normal;text-align:center;letter-spacing:.04em}
+html[lang=eo] .meta{overflow-wrap:anywhere}
+html[lang=eo] #pins .mapPin span{font-size:12px}
+html[lang=eo] .serviceRow>div:nth-child(2){overflow-wrap:anywhere}
+html[lang=eo] .serviceRow button{max-width:100%}
+html[lang=eo] .hallLinks a{hyphens:auto}
+html[lang=eo] .city .atlasBar{flex-wrap:wrap}
+html[lang=eo] .artControls button{font-size:17px}
+html[lang=eo] .standfirst{overflow-wrap:anywhere}
+html[lang=eo] .cards>*{min-width:0}
+html[lang=eo] .chip,html[lang=eo] .tag{white-space:normal}
+@media(max-width:1250px){html[lang=eo] .mast nav{font-size:16px;gap:1.2vw}.utility{gap:1.4vw}}
+@media(max-width:820px){html[lang=eo] .mast nav{gap:0}.mobile{gap:13px}.switchLanguage{padding:6px 8px;font-size:12px}}
+@media(max-width:500px){
+ .mast .mobile{gap:9px}.mast .brand{gap:7px}.mast .brand span{font-size:clamp(14px,4.15vw,21px)}.mast .brand img{width:11.2vw;height:11.2vw}
+ .switchLanguage{font-size:11px;padding:7px 5px}.mast .mobile .find{padding-left:0;border:0}
+ .mast .mobile svg{width:16px}.mast .mobile .hamb i{width:18px}
+ html[lang=eo] .hero .actions>a{font-size:10px;padding:4px}
+ html[lang=eo] #pins .mapPin span{font-size:10px}
+ html[lang=eo] .stationInfo{display:block}
+}
+@media(max-width:375px){.mast .brand span{font-size:13px}.mast .brand img{width:34px;height:34px}.mast .mobile{gap:7px}.mast .brand{gap:5px}.mast .mobile .switchLanguage{padding:6px 3px;font-size:10px}}
+@media(max-width:640px){body>header:has(.back){flex-wrap:wrap;gap:10px}body>header:has(.back) .brand{width:100%}}
+@media print{.switchLanguage{display:none}}

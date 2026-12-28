@@ -39,7 +39,9 @@ const places=[
  [11,2,-67,'Glasswater Terminal','Transport'],[11,58,61,'Lake pavilion','Dining'],[11,-86,26,'Lake & Seabed Station','Faculty'],
  [12,43,-35,'Blue Hour Station','Culture'],[13,26,-68,'Promenade Hall','Culture'],[13,-52,50,'Institute of Human Motion','Faculty'],
  [14,-69,-43,'South Park Halls','Housing'],[14,73,-44,'Municipal Sports Ground','Civic'],
- [16,-56,-23,'3826 · Arrival Lobby','Aerial'],[16,54,-35,'3826 · Observation Deck','Aerial'],[16,49,40,'3826 · Machine Gallery','Aerial']
+ [16,-56,-23,'3826 · Arrival Lobby','Aerial'],[16,54,-35,'3826 · Observation Deck','Aerial'],[16,49,40,'3826 · Machine Gallery','Aerial'],
+ [18,52,-36,'Hot-Air Balloon Opera House','Aerial'],[12,-42,-47,'Subsonic Underwater Panorama Restaurant','Dining'],
+ [17,50,30,'Space Football Stadium','Aerial'],[19,49,-32,'Cloudtop Open-Air Cinema','Aerial']
 ]
 for(const [hub,dx,dy,name,type] of places){
  const h=hubs[hub];sites.push({hub,name,type,x:h.x+dx,y:h.y+dy,id:sites.length})
@@ -211,6 +213,7 @@ function draw(){
   return '<button class="'+classes+'" data-site="'+i+'" title="'+esc(s.name)+'" aria-label="'+esc(s.name)+'" style="left:'+s.x/13.2+'%;top:'+s.y/9.5+'%"><i>'+marker+'</i>'+(label?'<span>'+esc(s.name)+'</span>':'')+'</button>'
  })
  $('pins').innerHTML=markers.join('')
+ if(window.pduTranslate)for(const tag of $('pins').querySelectorAll('span'))tag.textContent=window.pduTranslate(tag.textContent)
  placeLabels()
  $('lineKey').innerHTML=lines.map(l=>'<button data-line="'+l.code+'" aria-pressed="'+(focus===l.code)+'">'+badge(l)+l.name+'</button>').join('')
 }
@@ -320,5 +323,6 @@ document.querySelector('.city').addEventListener('click',e=>{
 })
 window.addEventListener('pageshow',()=>{bookings();home=getHome();personal()})
 window.addEventListener('storage',()=>{bookings();home=getHome();personal();render()})
+document.addEventListener('pdu-locale',draw)
 personal();refresh()
 if(!params.size){layer='network';fit()}

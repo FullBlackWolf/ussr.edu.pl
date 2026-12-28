@@ -14,6 +14,9 @@ if(!daily){
  $('#portal').insertAdjacentHTML('afterbegin','<a class="deskJump" href="#booking-panel"></a>')
  $('.deskgrid aside').id='booking-panel'
 }
+const session=data.find(a=>a.id===new URLSearchParams(location.search).get('session'))
+if(session&&!menu){filter.q=session.title;$('#findSlot').value=filter.q}
+function diningPreset(){if(menu&&new URLSearchParams(location.search).get('counter')==='diner'){state.counter=3;state.day=5;state.pick=8}}
 const stamp=a=>days[a.day]+' · '+hours(a.start)+'–'+hours(a.start+a.length)
 const sorted=()=>[...state.plan].sort((a,b)=>a.day-b.day||a.start-b.start)
 function mixer(a){
@@ -30,7 +33,7 @@ function blend(el){
   for(const i of order.slice(0,left))mix[i]++
  }
  el.querySelector('.bands').innerHTML=mix.map(p=>'<i style="width:'+p+'%"></i>').join('')
- const recipe=sliders.map((i,j)=>i.getAttribute('aria-label').replace(/ share$/,'')+' '+mix[j]+'%').join(' · ')
+ const recipe=sliders.map((i,j)=>(i.dataset.ingredient||i.getAttribute('aria-label').replace(/ share$/,''))+' '+mix[j]+'%').join(' · ')
  el.querySelector('.mixNote').textContent=total?recipe:'Choose at least one ingredient.'
  el.closest('.dish').querySelector('[data-add]').disabled=!total
  el.dataset.recipe=recipe
@@ -48,7 +51,7 @@ function entry(a){
 }
 function blocked(b){return 'Time conflict with '+b.title+' · '+stamp(b)+'. Choose another time or remove the existing booking in My week.'}
 function list(){
- const entries=data.filter(a=>(!filter.type||filter.type===(a.subject||a.category))&&(!filter.day||String(a.day)===filter.day)&&filter.q.toLowerCase().trim().split(/\s+/).every(k=>Object.values(a).join(' ').toLowerCase().includes(k)))
+ const entries=data.filter(a=>(!filter.type||filter.type===(a.subject||a.category))&&(!filter.day||String(a.day)===filter.day)&&filter.q.toLowerCase().trim().split(/\s+/).every(k=>Object.values(a).map(v=>v+' '+(window.pduTranslate?.(String(v))||'')).join(' ').toLowerCase().includes(k)))
  $('#available').innerHTML='<p class="meta">'+entries.length+' of '+data.length+'</p>'+entries.map(a=>{
   const has=state.plan.some(b=>b.id===a.id),other=overlap(a)
   if(menu)return '<article class="dish"><img src="/assets/photos/'+({flask:'ration',star:'cola'}[a.id]||a.id)+'.webp" alt=""><div><span class="meta">'+a.category+' · '+a.heat+'</span><h3>'+a.title+'</h3><p>'+a.story+'</p><small>'+a.ingredients+'</small><div class="recipe"><label>Texture<select class="texture"><option>'+a.texture+'</option><option>Light foam</option><option>Smooth purée</option></select></label><label>Portion<select class="portion"><option>Regular</option><option>Small</option><option>Large</option></select></label></div><button class="cta" data-add="'+a.id+'">Add to tray</button></div></article>'
@@ -59,7 +62,7 @@ function list(){
   blend(div.querySelector('.mix'))
  }
 }
-const counters=['Tower kitchen','Lake pavilion','Meridian counter']
+const counters=['Tower kitchen','Lake pavilion','Meridian counter','Subsonic Underwater Panorama Restaurant']
 const slots=[480,510,720,750,780,810,1020,1050,1080,1110,1140,1170]
 function basket(){
  $('.deskJump').textContent=menu?'My tray ('+state.tray.reduce((s,x)=>s+x.qty,0)+') ↓':'My bookings ↓'
@@ -117,7 +120,7 @@ if(!daily){
  filter={q:$('#findSlot').value,type:$('#chooseType').value,day:$('#chooseDay')?.value||''};list()
  })
 }
-window.addEventListener('pageshow',()=>{state=read();paint()})
+window.addEventListener('pageshow',()=>{state=read();diningPreset();paint()})
 window.addEventListener('storage',e=>{if(e.key===key){state=read();paint()}})
 paint()
 })()

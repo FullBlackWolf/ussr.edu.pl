@@ -14,7 +14,7 @@ const media={
 }
 const arrow='<svg aria-hidden="true"><use href="#arrow"/></svg>'
 const slides=[
- ['jubilee','People’s Democracy · Five Centuries','恭贺人民民主主义实现五百年不动摇','Art Exhibition','gallery'],
+ ['jubilee','University Jubilee','Celebrating 500 Years of Unwavering People’s Democracy','Art Exhibition','gallery'],
  ['80-23','Campus Life','The City of Tomorrow','Explore the Campus','visit','A festive canal in Chelomey with balloons, flying transport and a monumental statue'],
  ['x2','Architecture','A Campus in the Clouds','Discover the Tower','tower','The university tower and rooftop gardens above the clouds'],
  ['21-0','Engineering','Beyond the Shore','Explore the Pavilions','water','Curved walkways and red balloons above the water']
@@ -25,7 +25,7 @@ function show(i){
  current=(i+slides.length)%slides.length
  const [,tag,title,link,key]=slides[current]
  $('.hero').classList.toggle('jubilee',current===0)
- $('h1').lang=current===0?'zh-CN':'en'
+ $('h1').lang=current===0?'en':document.documentElement.lang
  $('.slides figure:nth-child(2) img').classList.add('canal')
  $$('.slides figure').forEach((el,n)=>{el.classList.toggle('active',n===current);el.setAttribute('aria-hidden',n!==current)})
  $('#category').textContent=tag
@@ -135,7 +135,7 @@ if($('#query')){
   const keys=words(q.value)
   let count=0
   for(const el of items){
-   const hay=normalize(el.dataset.terms+' '+el.innerText+' '+el.dataset.field)
+   const hay=normalize(el.dataset.terms+' '+el.textContent+' '+el.dataset.field)
    el.hidden=!!((group.value&&group.value!==el.dataset.field)||keys.some(k=>!hay.includes(k)))
    if(!el.hidden)count++
   }
@@ -150,7 +150,7 @@ if($('#lookup')){
  const input=$('#lookup'),matches=$('#matches'),results=$('#results')
  input.value=new URLSearchParams(location.search).get('q')||''
  matches.textContent='Loading the university directory…'
- fetch('/directory.json?v=chelomey20').then(r=>r.json()).then(index=>{
+ fetch(document.documentElement.lang==='eo'?'/directory-eo.json?v=1':'/directory.json?v=chelomey21').then(r=>r.json()).then(index=>{
  function search(){
  const q=input.value.trim(),key=words(q)
  const score=p=>{const title=normalize(p.title),text=normalize(p.words+' '+p.tag)
