@@ -5,7 +5,18 @@
 <meta name="description" content="A fictional university in the floating city of Chelomey. Explore architecture, robotics, public art and campus life in the world of Atomic Heart.">
 <meta name="theme-color" content="#880f19">
 <link rel="icon" href="assets/seal.svg"><link rel="preload" as="image" href="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/668580/ss_b05b9a6d429ba8e4188a0c8b423636d78ec15075.1920x1080.jpg?t=1786632138">
-<link rel="stylesheet" href="style.css"><script defer src="campus.js"></script></head>
+<link rel="stylesheet" href="style.css?v=campus-3">
+<style>
+.actions{display:flex;align-items:stretch;gap:14px}
+.actions>a{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;min-height:48px;gap:1em;padding:1.12em 1.6em;font:600 clamp(12px,.91vw,17px)/1.3 Arial,sans-serif;text-transform:uppercase;letter-spacing:.095em}
+.actions .mailLink{background:linear-gradient(110deg,#fff1ce,#f6d99f);color:#76121d;border:1px solid #ffe4a9;box-shadow:inset 0 0 0 3px #fff1cc,inset 0 0 0 4px #b6894e9c;transition:background-color .2s,box-shadow .2s}
+.mailLink svg{width:1.8em;height:1.5em;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
+.actions .mailLink:hover,.actions .mailLink:focus-visible{background:#fff5d9;box-shadow:inset 0 0 0 3px #fff5d9,inset 0 0 0 4px #aa753c}
+@media(max-width:820px){.actions{gap:10px}.actions>a{min-height:45px;padding:0 14px;font-size:11px;letter-spacing:.055em;gap:9px}.actions .cta svg{width:18px}}
+@media(max-width:430px){.heroText{width:100%}.actions{gap:8px;display:grid;grid-template-columns:1.15fr 1fr}.actions>a{padding:0 5px;gap:6px;font-size:clamp(9px,2.65vw,11px);letter-spacing:.04em}.actions .cta svg{width:15px}}
+@media(max-width:360px){.actions .cta svg{display:none}}
+</style>
+<script defer src="campus.js"></script></head>
 <body id="top"><a class="skip" href="#main">Skip to content</a>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="arrow" viewBox="0 0 32 20"><path d="M1 10h28m-8-8 8 8-8 8"/></symbol>
@@ -24,7 +35,7 @@
 <div class="wrap heroContent">
 <div class="heroText" aria-live="polite"><div class="kicker" id="category">Campus Life</div>
 <h1>The City of Tomorrow</h1>
-<div class="actions"><a class="cta" href="#visit">Explore the Campus<svg><use href="#arrow"/></svg></a><a class="mailLink" href="mail/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="1"/><path d="m2 5 10 8 10-8"/></svg>Register Email</a></div></div>
+<div class="actions"><a class="cta" href="#visit">Explore the Campus<svg><use href="#arrow"/></svg></a><a class="mailLink" href="mail/"><svg width="22" height="18" viewBox="0 0 28 22" aria-hidden="true"><rect x="1.5" y="2" width="25" height="18" rx="1"/><path d="m2 3 12 9L26 3M2 19l9-9M26 19l-9-9"/></svg><span>Register Email</span></a></div></div>
 <div class="controls"><span id="count">01</span><div class="progress"><i></i></div><span>03</span><button aria-label="Previous slide"><svg><use href="#chev"/></svg></button><button aria-label="Next slide"><svg><use href="#chev"/></svg></button></div>
 </div></section>
 <section class="wrap section" id="news"><div class="title"><h2>University News</h2><button class="more" id="all" aria-expanded="false">View All News<svg><use href="#arrow"/></svg></button></div>
