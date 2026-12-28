@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="#ffedbf">
+<circle cx="60" cy="60" r="58" fill="#90101b" stroke="#ffedbf" stroke-width="2.2"/>
+<circle cx="60" cy="60" r="53.8" fill="none" stroke="#ffedbf"/>
+<g id="sprig">
+<path d="M58 102Q9 88 22 39M22 45Q21 35 33 25" stroke="#ffedbf" stroke-width="1.6" fill="none"/>
+<path id="leaf" d="M21 51Q14 46 19 34Q23 45 21 51M21 51Q20 42 31 38Q27 48 21 51"/>
+<use href="#leaf" transform="rotate(-15 60 60)"/><use href="#leaf" transform="rotate(-30 60 60)"/><use href="#leaf" transform="rotate(-45 60 60)"/><use href="#leaf" transform="rotate(-60 60 60)"/><use href="#leaf" transform="rotate(-75 60 60)"/><use href="#leaf" transform="rotate(-90 60 60)"/>
+</g><use href="#sprig" transform="translate(120) scale(-1 1)"/>
+<path d="M59 14h2l1 17h3v7h4v8h4v16h4V50h4v10h5v14l-26 5-26-5V60h5V50h4v12h4V46h4v-8h4v-7h3Z"/>
+<path stroke="#90101b" stroke-width="2.5" d="M60 36v37m-5-30v29m10-29v29M50 50v21m20-21v21M40 63v7m40-7v7"/>
+<path d="M35 71q14-2 25 5 11-7 25-5v12q-16-2-25 5-9-7-25-5z" stroke="#90101b" stroke-width="2"/>
+<path d="M60 77v10m-29-8v8q17-3 29 5 12-8 29-5v-8" fill="none" stroke="#ffedbf" stroke-width="2"/>
+<path d="M60 76v10" stroke="#90101b" stroke-width="2"/>
+<path d="M60 94l5 6-5 6-5-6Z"/>
+<g stroke="#ffedbf" stroke-width="1.5"><path d="M46 41l-9-10m16-4-2-9m-3 16-6-12m32 19 9-10M67 27l2-9m3 16 6-12"/></g></svg>
