@@ -133,7 +133,7 @@ if($('#lookup')){
  const input=$('#lookup'),matches=$('#matches'),results=$('#results')
  input.value=new URLSearchParams(location.search).get('q')||''
  matches.textContent='Loading the university directory…'
- fetch('/directory.json?v=studio12').then(r=>r.json()).then(index=>{
+ fetch('/directory.json?v=chelomey17').then(r=>r.json()).then(index=>{
  function search(){
  const q=input.value.trim(),key=words(q)
  const score=p=>{const title=normalize(p.title),text=normalize(p.words+' '+p.tag)
@@ -160,3 +160,5 @@ if($('#lookup')){
  search()
  }).catch(()=>matches.textContent='The directory could not load. Please refresh the page or use the links below.')
 }
+
+if(document.querySelector('[data-print]'))document.querySelector('[data-print]').onclick=()=>window.print()
