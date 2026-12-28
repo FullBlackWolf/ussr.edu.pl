@@ -44,7 +44,7 @@ const save=message=>{
 }
 function entry(a){
  const body=a.category==='Meal'?'<ul>'+a.items.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>':''
- return '<div class="booking"><small class="meta">'+esc(a.category)+' · '+esc(stamp(a))+'</small><h3><a href="'+(/^\/[a-z0-9/-]+(?:#studio)?$/.test(a.url)?a.url:'/campus/')+'">'+esc(a.title)+'</a></h3><p>'+esc(a.room)+'</p>'+body+'<button class="minor" data-remove="'+esc(a.id)+'">'+(a.category==='Class'?'Drop class':a.category==='Meal'?'Cancel order':'Leave activity')+'</button></div>'
+ return '<div class="booking"><small class="meta">'+esc(a.category)+' · '+esc(stamp(a))+'</small><h3><a href="'+(/^\/[a-z0-9/-]+(?:#studio)?$/.test(a.url)?a.url:'/campus/')+'">'+esc(a.title)+'</a></h3><p>'+esc(a.room)+'</p>'+body+'<a class="mapTrip" href="/map/?event='+encodeURIComponent(a.id)+'">Plan commute ↗</a><button class="minor" data-remove="'+esc(a.id)+'">'+(a.category==='Class'?'Drop class':a.category==='Meal'?'Cancel order':'Leave activity')+'</button></div>'
 }
 function blocked(b){return 'Time conflict with '+b.title+' · '+stamp(b)+'. Choose another time or remove the existing booking in My week.'}
 function list(){

@@ -407,3 +407,5 @@ summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 }
 
 .mix{padding:8px 0;border-block:1px solid var(--line)}.mix summary{cursor:pointer;color:var(--wine);font-weight:600}.mix label{display:grid;grid-template-columns:minmax(84px,1fr) minmax(76px,1.6fr);align-items:center}.mix input{width:100%;min-width:0;accent-color:var(--red);padding:0}.bands{display:flex;margin:16px 0 8px;height:10px}.bands i{background:var(--red)}.bands i+i{background:#d49735}.bands i+i+i{background:#276759}.mix .mixNote{font-size:14px;margin-bottom:5px}.desk button:disabled{opacity:.45;cursor:default}.quantity{margin-top:14px}.desk .booking ul{padding-left:1.1em}.desk .booking small{overflow-wrap:anywhere}
+
+.deskNav{grid-template-columns:repeat(5,1fr)}@media(max-width:760px){.deskNav{grid-template-columns:repeat(2,1fr)}.deskNav a:last-child{grid-column:1/-1}}.booking .mapTrip{display:inline-block;margin:8px 16px 8px 0;color:var(--wine);font-size:15px;text-decoration:underline}
